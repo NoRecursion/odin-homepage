@@ -47,3 +47,102 @@ isolation: isolate;
 }
 
 /* -------------------------------- Code --------------------------------- */
+
+.skewer{
+    height: 600px;
+    transform: skewY(-10deg) translateY(-190px);
+    background-color: red;
+
+}
+
+.icon,
+.logo{
+    display: inline;
+    aspect-ratio: 1;
+    height: 50px;
+}
+
+.profile-photo{
+    max-width: 500px;
+}
+
+.my-work{
+    padding: 120px;
+}
+
+.card-holder{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 80px;
+}
+
+.card{
+    border: 2px solid black;
+
+
+    .card-text{
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card-head{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.5em;
+    }
+
+    .icon-holder{
+        display: flex;
+        gap: 0.5em;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+
+        *{
+            height: 1.2em;
+        }
+    }
+}
+
+.contact-me{
+    background-color: aqua;
+    padding: 120px;
+    display: flex;
+    gap: 5%;
+
+    .info-box{
+        flex: 0 0 35%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+    }
+
+    .phone-and-email {
+        * {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+
+        .icon{
+            height: 1.5em;
+        }
+    }
+
+    .logo{
+        height: 2em;
+    }
+
+    .photo-box{
+        flex-grow: 1;
+    }
+
+    .about-me-photo{
+        aspect-ratio: 1.5;
+        width: 100%;
+        flex-grow: 1;
+    }
+}

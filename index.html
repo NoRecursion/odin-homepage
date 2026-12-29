@@ -7,11 +7,187 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&family=Slabo+13px&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script type="module" src="./script.js" defer></script>
 </head>
 <body>
-    
+    <svg style="display:none" fill="currentColor">
+        <defs> 
+            <symbol id="mail-icon" viewBox="0 0 24 24">
+                <title>email-outline</title>
+                <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z" />
+            </symbol>
+            <symbol id="phone-icon" viewBox="0 0 24 24">
+                <title>phone</title>
+                <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+            </symbol>
+            <symbol id="open-icon" viewBox="1.5 1.5 21 21" fill="currentColor">
+                <!-- Viewbox numbers needed to mage icon slightly smaller than github logo. Original is 0 0 24 24 -->
+                <title>open-in-new</title>
+                <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
+            </symbol>
+            <symbol id="github-logo">
+                <image width="100%" height="100%" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" />
+            </symbol>
+            <symbol id="twitter-logo">
+                <image width="100%" height="100%" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/twitter/twitter-original.svg" />
+            </symbol>
+            <symbol id="linkedin-logo">
+                <image width="100%" height="100%" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-plain.svg" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="about-me">
+        <div class="skewer"></div>
+        <h1>Ashley Williams</h1>
+        <img class="profile-photo" src="images/profile.jpg" alt="picture of profile">
+        <h2>About me</h2>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec quis porttitor felis, non feugiat erat. Nunc orci risus, pretium in egestas a, commodo quis ligula. Nam gravida diam gravida tincidunt vulputate. Nullam quis nisi justo. Sed pulvinar massa sed enim iaculis condimentum. Cras dui neque, euismod laoreet vestibulum ut, sollicitudin quis leo. Suspendisse eu sapien faucibus, lacinia nisi in, laoreet turpis. Aliquam lacinia eros commodo massa ornare vestibulum. Aliquam convallis egestas ultricies. Aliquam vitae dolor feugiat, tincidunt dui pellentesque, pellentesque orci. Aenean ornare tincidunt arcu ac pulvinar. Aliquam finibus, velit vel interdum ullamcorper, nulla massa mollis magna, vitae congue libero nisi sed nulla.
+        </p>
+        <div class="socials">
+            <svg class="logo"><use href="#twitter-logo" /></svg>
+            <svg class="logo"><use href="#linkedin-logo" /></svg>
+            <svg class="logo"><use href="#github-logo" /></svg>
+        </div>
+    </div>
+
+    <div class="my-work">
+        <h2>My work</h2>
+        
+        <div class="card-holder">
+            <div class="card">
+                <img src="images/proj1.jpg" alt="project placeholder image">
+                <div class="card-text">
+                    <div class="card-head">
+                        <h3 class="proj-name">Project Name</h3>
+                        <div class="icon-holder">
+                            <svg class="logo"><use href="#github-logo" /></svg>
+                            <svg class="icon"><use href="#open-icon"/></svg>
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        Etiam arcu urna, consectetur eu molestie vitae, tincidunt vel orci. Suspendisse imperdiet arcu eget dapibus tempor. Donec tincidunt pretium felis, lacinia convallis felis scelerisque eu.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/proj2.jpg" alt="project placeholder image">
+                <div class="card-text">
+                    <div class="card-head">
+                        <h3 class="proj-name">Project Name</h3>
+                        <div class="icon-holder">
+                            <svg class="logo"><use href="#github-logo" /></svg>
+                            <svg class="icon"><use href="#open-icon"/></svg>
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        In ac malesuada elit. Nullam sed est eros. Maecenas nec commodo lorem. Mauris blandit purus vitae orci vestibulum, eget finibus mauris euismod. Sed libero sapien, hendrerit sit amet sollicitudin ut, molestie id neque.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/proj3.jpg" alt="project placeholder image">
+                <div class="card-text">
+                    <div class="card-head">
+                        <h3 class="proj-name">Project Name</h3>
+                        <div class="icon-holder">
+                            <svg class="logo"><use href="#github-logo" /></svg>
+                            <svg class="icon"><use href="#open-icon"/></svg>
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        Aenean pellentesque leo nisl, eu ultrices elit scelerisque vel. Morbi eu faucibus nibh. Proin cursus volutpat dolor sit amet mattis. Vestibulum elementum commodo quam a tristique.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/proj4.jpg" alt="project placeholder image">
+                <div class="card-text">
+                    <div class="card-head">
+                        <h3 class="proj-name">Project Name</h3>
+                        <div class="icon-holder">
+                            <svg class="logo"><use href="#github-logo" /></svg>
+                            <svg class="icon"><use href="#open-icon"/></svg>
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        In hac habitasse platea dictumst. Morbi facilisis interdum velit a interdum. Aenean et nulla dignissim, semper dolor vel, fermentum nisi. 
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/proj5.jpg" alt="project placeholder image">
+                <div class="card-text">
+                    <div class="card-head">
+                        <h3 class="proj-name">Project Name</h3>
+                        <div class="icon-holder">
+                            <svg class="logo"><use href="#github-logo" /></svg>
+                            <svg class="icon"><use href="#open-icon"/></svg>
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        Quisque tristique nec diam at suscipit. Quisque ultrices et enim vitae malesuada. Mauris viverra enim lacus, et sollicitudin sem mattis in. Vivamus iaculis enim velit, id consequat erat luctus eget.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/proj6.jpg" alt="project placeholder image">
+                <div class="card-text">
+                    <div class="card-head">
+                        <h3 class="proj-name">Project Name</h3>
+                        <div class="icon-holder">
+                            <svg class="logo"><use href="#github-logo" /></svg>
+                            <svg class="icon"><use href="#open-icon"/></svg>
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        Nulla mollis viverra libero, viverra elementum felis tempor non. Proin feugiat risus et erat dapibus varius. Vivamus a blandit velit, ut ornare odio.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="contact-me">
+        
+        <div class="info-box">
+            <h2>
+                Contact me
+            </h2>
+            <p class="bye-message">
+                Please get in touch if you think our work could be mutually benificial!
+            </p>
+            <p class="adress">
+                1234 Random Road <br>
+                Random Town, California 12345
+            </p>
+            <div class="phone-and-email">
+                <p class="phone">
+                    <svg class="icon"><use href="#phone-icon"/></svg> 555-555-5555
+                </p>
+                <p class="mail">
+                    <svg class="icon"><use href="#mail-icon"/></svg> ashleywillians.is.not.real@mail.com
+                </p>
+            </div>
+            
+            <div class="socials">
+                <svg class="logo"><use href="#twitter-logo" /></svg>
+                <svg class="logo"><use href="#linkedin-logo" /></svg>
+                <svg class="logo"><use href="#github-logo" /></svg>
+            </div>
+            <p>Photos from <a href="https://www.pexels.com/@brandon-retratos-768594541/">Brandon Retratos</a>.
+                <a href="https://www.pexels.com/photo/41851223/">Link to first photo</a>,
+                <a href="https://www.pexels.com/photo/artistic-portrait-of-woman-reclining-indoors-41851215"/>link to second photo</a>.
+            </p>
+        </div>
+
+        <div class="photo-box">
+            <img class="about-me-photo" src="images/aboutme.jpg" alt="picture in reclined position">
+        </div>
+    </div>
+
 </body>
 </html>
