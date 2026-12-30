@@ -51,23 +51,32 @@ isolation: isolate;
 :root{
     --color2 : rgb(60, 10, 8);
     --color1 : rgb(0, 30, 20);
-    --textcolor : rgb(255, 220, 50);
+    --textcolor : rgb(240, 240, 150);
     --shadowcolor : rgba(255, 240, 150, 0.3);
     --borderradius : 3px;
+    --padding-size : 5vw;
     color: var(--textcolor);
+    font-size: 18pt;
+
 }
 
 body{
     background-color: var(--color1);
-    font-size: 18pt;
 }
 
 .icon,
 .logo{
     display: inline;
     aspect-ratio: 1;
-    height: 50px;
     fill: currentColor;
+}
+
+h2{
+    font-size: 2em;
+}
+
+address {
+    font-style: normal; 
 }
 
 .skewer{
@@ -81,38 +90,29 @@ body{
 }
 
 .about-me{
-    height: 100vh;
-    display: flex;
-    padding: 120px 120px 0 120px;
-    align-items: center;
-    
+    padding: var(--padding-size);
+    padding-bottom: 0;
+    position: relative;
 
     .profile-photo{
-        position: relative;
         box-shadow: 0 0 10px var(--shadowcolor);
         border-radius: var(--borderradius);
-
-
-        aspect-ratio: calc(4/5);
+        object-fit: cover;
         height: 100%;
-        
-        background-image: url("images/profile.jpg");
-        background-size: cover;
-        background-position: center;
+    }
 
-        display: flex;
-        flex-direction: column;
-        justify-content: end;
-        align-items: center;
+    .name-plate{
+        max-width: 85%;
+        font-size: 2.5em;
     }
 
     .profile-desc{
+
         box-shadow: 0 0 10px var(--shadowcolor);
         border-radius: 0 var(--borderradius) var(--borderradius) 0;
-
         background-color: var(--color2);
+
         padding: 25px;
-        height: 80%;
         display: flex;
         flex-direction: column;
         gap: 20px;
@@ -123,26 +123,24 @@ body{
 
         .socials{
             display: flex;
-            justify-content: right;
             gap: 0.7em;
-            
             *{
                 height: 2em;
             }
         }
     }
-
-    
 }
 
 .my-work{
-    padding: 120px;
+    padding: var(--padding-size);
+    h2{
+        margin-bottom: 20px;
+    }
 }
 
 .card-holder{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 80px;
+    gap: clamp(50px, 5vw, 70px);
 }
 
 .card{
@@ -161,7 +159,7 @@ body{
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 1.5em;
+        font-size: 1.2em;
     }
 
     .icon-holder{
@@ -180,15 +178,16 @@ body{
 .contact-me{
     box-shadow: inset 0 12px 10px -10px var(--shadowcolor);
     background-color: var(--color2);
-    padding: 120px;
+    padding: var(--padding-size);
     display: flex;
-    gap: 5%;
+    gap: 70px;
 
     .info-box{
         flex: 0 0 35%;
         display: flex;
         flex-direction: column;
         justify-content: space-around;
+        gap: 40px;
     }
 
     .phone-and-email {
@@ -199,6 +198,7 @@ body{
         }
 
         .icon{
+            flex-shrink: 0;
             height: 1.5em;
         }
     }
@@ -217,10 +217,152 @@ body{
     }
 
     .about-me-photo{
-        aspect-ratio: 1.5;
-        width: 100%;
-        flex-grow: 1;
+        height: 100%;
+        min-height: min(500px, 150vw);
         box-shadow: 0 0 8px var(--shadowcolor);
         border-radius: var(--borderradius);
+        object-fit: cover;
+        object-position: 30% 50%;
+    }
+}
+
+@media(width >= 1200px){
+    .about-me{
+        display: grid;
+        grid-template-rows: 1fr 8fr 1fr;
+        grid-template-columns: 4fr 6fr;
+
+        .profile-photo{
+            position: relative;
+            grid-row: 1 / 4;
+            grid-column: 1 / 2;
+            aspect-ratio: 3/4;
+        }
+
+        .name-plate{
+            position: relative;
+            grid-row: 1 / 4;
+            grid-column: 1 / 2;
+            justify-self: center;
+            align-self: end;
+        }
+
+        .profile-desc{
+            grid-row: 2 / 3;
+            grid-column: 2 / 3;
+        }
+
+        .socials{
+            justify-content: right;
+        }
+    }
+
+    .card-holder{
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+@media(800px < width < 1200px){
+    .about-me{
+        padding: 4vw;
+        display: flow-root;
+
+        .name-plate {
+            font-size: 3em;
+            position: absolute;
+            z-index: 2;
+            line-height: 1.2em;
+            top: 4vw;
+            right: 4vw;
+        }
+
+        .profile-photo {
+            float: left;
+            margin: 0 32px 16px 0;   /* top right bottom left */
+            width: 50%;
+            aspect-ratio: 3 / 4;
+            position: relative;
+            z-index: 1;       
+        }
+
+        .profile-desc {
+            display: block;      /* not flex or flow-root, or it won't slide under */
+            margin: 100px 4vw 0 4vw;
+
+            > * {
+                margin-bottom: 20px;
+            }
+
+            .socials {
+                clear: left;
+                justify-content: flex-end;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+
+    .card-holder{
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .phone-and-email wbr {
+        display: none !important;
+    }
+}
+
+@media(width <= 800px){
+    body{
+        font-size: 0.8em;
+    }
+
+    .skewer{
+        height: calc(1.4*(20vh + 75vw));
+    }
+
+    .about-me{
+        display: grid;
+        grid-auto-rows:auto;
+
+        .profile-photo{
+            aspect-ratio: 3/4;
+            grid-row: 1 / 2;
+        }
+
+        .name-plate{
+            position: absolute;
+            grid-row: 1 / 2;
+            align-self: end;
+            justify-self: center;
+        }
+
+        .profile-desc{
+            margin-top: 50px;
+            grid-row: 2 / 3;
+            background-color: transparent;
+            box-shadow: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+        }
+    }
+
+    .card-holder{
+        grid-template-columns: 1fr;
+    }
+
+    .contact-me{
+        flex-direction: column;
+        padding: 0;
+        .info-box{
+            padding: var(--padding-size);
+            padding-bottom: 0;
+        }
+
+        .icon{
+            display: none;
+        }
     }
 }
