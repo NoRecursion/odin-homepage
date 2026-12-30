@@ -48,6 +48,20 @@ isolation: isolate;
 
 /* -------------------------------- Code --------------------------------- */
 
+:root{
+    --color2 : rgb(60, 10, 8);
+    --color1 : rgb(0, 30, 20);
+    --textcolor : rgb(255, 220, 50);
+    --shadowcolor : rgba(255, 240, 150, 0.3);
+    --borderradius : 3px;
+    color: var(--textcolor);
+}
+
+body{
+    background-color: var(--color1);
+    font-size: 18pt;
+}
+
 .icon,
 .logo{
     display: inline;
@@ -62,7 +76,8 @@ isolation: isolate;
     height: 110vh;
     width: 100%;
     transform: skewY(-15deg) translateY(-32vh);
-    background-color: red;
+    background-color: var(--color2);
+    box-shadow: 0 0 10px var(--shadowcolor);
 }
 
 .about-me{
@@ -70,22 +85,34 @@ isolation: isolate;
     display: flex;
     padding: 120px 120px 0 120px;
     align-items: center;
+    
 
     .profile-photo{
+        position: relative;
+        box-shadow: 0 0 10px var(--shadowcolor);
+        border-radius: var(--borderradius);
+
+
         aspect-ratio: calc(4/5);
         height: 100%;
         
         background-image: url("images/profile.jpg");
         background-size: cover;
         background-position: center;
-        color: white;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: center;
     }
 
     .profile-desc{
+        box-shadow: 0 0 10px var(--shadowcolor);
+        border-radius: 0 var(--borderradius) var(--borderradius) 0;
+
+        background-color: var(--color2);
         padding: 25px;
         height: 80%;
-        background-color: white;
-        border: 2px black solid;
         display: flex;
         flex-direction: column;
         gap: 20px;
@@ -97,7 +124,7 @@ isolation: isolate;
         .socials{
             display: flex;
             justify-content: right;
-            gap: 0.5em;
+            gap: 0.7em;
             
             *{
                 height: 2em;
@@ -107,8 +134,6 @@ isolation: isolate;
 
     
 }
-
-
 
 .my-work{
     padding: 120px;
@@ -121,8 +146,9 @@ isolation: isolate;
 }
 
 .card{
-    border: 2px solid black;
-
+    box-shadow: 2px 2px 8px var(--shadowcolor);
+    border-radius: var(--borderradius);
+    overflow: hidden;
 
     .card-text{
         padding: 10px;
@@ -152,7 +178,8 @@ isolation: isolate;
 }
 
 .contact-me{
-    background-color: red;
+    box-shadow: inset 0 12px 10px -10px var(--shadowcolor);
+    background-color: var(--color2);
     padding: 120px;
     display: flex;
     gap: 5%;
@@ -176,6 +203,11 @@ isolation: isolate;
         }
     }
 
+    .socials{
+        display: flex;
+        gap: 0.7em;
+    }
+
     .logo{
         height: 2em;
     }
@@ -188,5 +220,7 @@ isolation: isolate;
         aspect-ratio: 1.5;
         width: 100%;
         flex-grow: 1;
+        box-shadow: 0 0 8px var(--shadowcolor);
+        border-radius: var(--borderradius);
     }
 }
