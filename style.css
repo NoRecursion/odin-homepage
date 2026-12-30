@@ -48,23 +48,67 @@ isolation: isolate;
 
 /* -------------------------------- Code --------------------------------- */
 
-.skewer{
-    height: 600px;
-    transform: skewY(-10deg) translateY(-190px);
-    background-color: red;
-
-}
-
 .icon,
 .logo{
     display: inline;
     aspect-ratio: 1;
     height: 50px;
+    fill: currentColor;
 }
 
-.profile-photo{
-    max-width: 500px;
+.skewer{
+    position: absolute;
+    z-index: -1;
+    height: 110vh;
+    width: 100%;
+    transform: skewY(-15deg) translateY(-32vh);
+    background-color: red;
 }
+
+.about-me{
+    height: 100vh;
+    display: flex;
+    padding: 120px 120px 0 120px;
+    align-items: center;
+
+    .profile-photo{
+        aspect-ratio: calc(4/5);
+        height: 100%;
+        
+        background-image: url("images/profile.jpg");
+        background-size: cover;
+        background-position: center;
+        color: white;
+    }
+
+    .profile-desc{
+        padding: 25px;
+        height: 80%;
+        background-color: white;
+        border: 2px black solid;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        p{
+            flex: 1 1 0;
+        }
+
+        .socials{
+            display: flex;
+            justify-content: right;
+            gap: 0.5em;
+            
+            *{
+                height: 2em;
+            }
+        }
+    }
+
+    
+}
+
+
 
 .my-work{
     padding: 120px;
@@ -108,7 +152,7 @@ isolation: isolate;
 }
 
 .contact-me{
-    background-color: aqua;
+    background-color: red;
     padding: 120px;
     display: flex;
     gap: 5%;
